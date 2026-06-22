@@ -1,0 +1,2978 @@
+# Nexitally Clash 单文件配置（Surge 分流 + Clash ISP 节点）
+port: 7890
+socks-port: 7891
+allow-lan: true
+mode: Rule
+log-level: info
+external-controller: :9090
+unified-delay: true
+dns:
+  ipv6: false
+  enable: true
+  listen: 0.0.0.0:1053
+  use-hosts: false
+  default-nameserver:
+  - 119.28.28.28
+  - 119.29.29.29
+  - 223.5.5.5
+  - 223.6.6.6
+  nameserver:
+  - https://kfzzxcx.com:44443/dns-query/6bceb2e4-4cc3-4a0a-aa57-8098dc01a4d5
+  - https://destitute2725.com:44443/dns-query/6bceb2e4-4cc3-4a0a-aa57-8098dc01a4d5
+  - https://prolonged3729.com:443/dns-query/6bceb2e4-4cc3-4a0a-aa57-8098dc01a4d5
+  fake-ip-range: 198.18.0.1/15
+  fake-ip-filter:
+  - '*.lan'
+  - '*.localdomain'
+  - '*.example'
+  - '*.invalid'
+  - '*.localhost'
+  - '*.test'
+  - '*.local'
+  - '*.home.arpa'
+  - time.*.com
+  - time.*.gov
+  - time.*.edu.cn
+  - time.*.apple.com
+  - time1.*.com
+  - time2.*.com
+  - time3.*.com
+  - time4.*.com
+  - time5.*.com
+  - time6.*.com
+  - time7.*.com
+  - ntp.*.com
+  - ntp1.*.com
+  - ntp2.*.com
+  - ntp3.*.com
+  - ntp4.*.com
+  - ntp5.*.com
+  - ntp6.*.com
+  - ntp7.*.com
+  - '*.time.edu.cn'
+  - '*.ntp.org.cn'
+  - +.pool.ntp.org
+  - time1.cloud.tencent.com
+  - stun.*.*
+  - stun.*.*.*
+  - swscan.apple.com
+  - mesu.apple.com
+  - music.163.com
+  - '*.music.163.com'
+  - '*.126.net'
+  - musicapi.taihe.com
+  - music.taihe.com
+  - songsearch.kugou.com
+  - trackercdn.kugou.com
+  - '*.kuwo.cn'
+  - api-jooxtt.sanook.com
+  - api.joox.com
+  - y.qq.com
+  - '*.y.qq.com'
+  - streamoc.music.tc.qq.com
+  - mobileoc.music.tc.qq.com
+  - isure.stream.qqmusic.qq.com
+  - dl.stream.qqmusic.qq.com
+  - aqqmusic.tc.qq.com
+  - amobile.music.tc.qq.com
+  - localhost.ptlogin2.qq.com
+  - '*.msftconnecttest.com'
+  - '*.msftncsi.com'
+  - '*.xiami.com'
+  - '*.music.migu.cn'
+  - music.migu.cn
+  - +.wotgame.cn
+  - +.wggames.cn
+  - +.wowsgame.cn
+  - +.wargaming.net
+  - '*.*.*.srv.nintendo.net'
+  - '*.*.stun.playstation.net'
+  - xbox.*.*.microsoft.com
+  - '*.*.xboxlive.com'
+  - '*.ipv6.microsoft.com'
+  - teredo.*.*.*
+  - teredo.*.*
+  - speedtest.cros.wr.pvp.net
+  - +.jjvip8.com
+  - www.douyu.com
+  - activityapi.huya.com
+  - activityapi.huya.com.w.cdngslb.com
+  - www.bilibili.com
+  - api.bilibili.com
+  - a.w.bilicdn1.com
+sniffer:
+  sniff:
+    TLS:
+      ports:
+      - 443
+      override-destination: true
+    HTTP:
+      ports:
+      - 443
+      override-destination: true
+  enable: true
+  skip-domain:
+  - Mijia Cloud
+  - dlg.io.mi.com
+  parse-pure-ip: false
+  force-dns-mapping: true
+  override-destination: true
+proxies:
+- name: 🇺🇸 Clash-ISP-01
+  type: http
+  server: isp.decodo.com
+  port: 10001
+  username: user-spf8mu3a4g-country-us
+  password: uc12JmmckcX_KO1q5a
+- name: 🇺🇸 Clash-ISP-02
+  type: http
+  server: isp.decodo.com
+  port: 10002
+  username: user-spf8mu3a4g-country-us
+  password: uc12JmmckcX_KO1q5a
+- name: 🇺🇸 Clash-ISP-03
+  type: http
+  server: isp.decodo.com
+  port: 10003
+  username: user-spf8mu3a4g-country-us
+  password: uc12JmmckcX_KO1q5a
+- name: 122.22 G | 500.00 G
+  server: b1096660ba.0otnwkawo.sbs
+  port: 1530
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: Traffic Reset：2 Days Left
+  server: b1096660ba.0otnwkawo.sbs
+  port: 1530
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: Expire Date：2026/08/13
+  server: b1096660ba.0otnwkawo.sbs
+  port: 1530
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 1530
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 02
+  server: b1096660ba.0otnwkawo.sbs
+  port: 5868
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 03
+  server: b1096660ba.0otnwkawo.sbs
+  port: 8674
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 04
+  server: b1096660ba.0otnwkawo.sbs
+  port: 6853
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 05
+  server: b1096660ba.0otnwkawo.sbs
+  port: 5930
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 06
+  server: b1096660ba.0otnwkawo.sbs
+  port: 6606
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 07
+  server: b1096660ba.0otnwkawo.sbs
+  port: 3225
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 08
+  server: b1096660ba.0otnwkawo.sbs
+  port: 7821
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 09
+  server: b1096660ba.0otnwkawo.sbs
+  port: 5754
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 10
+  server: b1096660ba.0otnwkawo.sbs
+  port: 2745
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 11
+  server: b1096660ba.0otnwkawo.sbs
+  port: 3407
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 12
+  server: b1096660ba.0otnwkawo.sbs
+  port: 7767
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 13
+  server: b1096660ba.0otnwkawo.sbs
+  port: 6140
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 14
+  server: b1096660ba.0otnwkawo.sbs
+  port: 1402
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 15
+  server: b1096660ba.0otnwkawo.sbs
+  port: 4687
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 16
+  server: b1096660ba.0otnwkawo.sbs
+  port: 1520
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 17
+  server: b1096660ba.0otnwkawo.sbs
+  port: 2748
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 18
+  server: b1096660ba.0otnwkawo.sbs
+  port: 3061
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 19
+  server: b1096660ba.0otnwkawo.sbs
+  port: 5915
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 20 [Premium]
+  server: 9.9.9.9
+  port: 1
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 21 [Premium]
+  server: 9.9.9.9
+  port: 1
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 22 [Premium]
+  server: 9.9.9.9
+  port: 1
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇰 Hong Kong 23
+  server: b1096660ba.0otnwkawo.sbs
+  port: 7310
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA Seattle 01
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 3573
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA Seattle 02
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 6763
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA Seattle 03
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 1471
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA Seattle 04
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 7640
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA Seattle 05
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 7021
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA Seattle 06
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 6668
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA Seattle 07
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 7277
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA Seattle 08
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 8590
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA Seattle 09
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 7961
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA San Jose 01 [Premium]
+  server: 9.9.9.9
+  port: 1
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA San Jose 02 [Premium]
+  server: 9.9.9.9
+  port: 1
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA San Jose 03 [Premium]
+  server: 9.9.9.9
+  port: 1
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA San Jose 04 [Premium]
+  server: 9.9.9.9
+  port: 1
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA San Jose 05 [Premium]
+  server: 9.9.9.9
+  port: 1
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA San Jose 06 [Premium]
+  server: 9.9.9.9
+  port: 1
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA San Jose 07
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 2514
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA San Jose 08
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 1074
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA Los Angeles 01
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 3176
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA Los Angeles 02
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 8703
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA Los Angeles 03
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 3138
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA Los Angeles 04
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 3003
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA Los Angeles 05
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 7459
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA Los Angeles 06
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 3341
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇺🇸 USA Los Angeles 07
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 6758
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 01
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 7902
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 02
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 1898
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 03
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 6535
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 04
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 3782
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 05
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 4792
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 06
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 2125
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 07
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 8530
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 08
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 6590
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 09
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 7033
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 10
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 6343
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 11
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 8647
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 12
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 4216
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 13
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 4129
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 14
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 6822
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 15
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 3787
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 16
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 1217
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 17
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 1560
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 18
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 4911
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 19
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 2870
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 20
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 6471
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 21
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 6472
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 22 [Premium]
+  server: 9.9.9.9
+  port: 1
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 23 [Premium]
+  server: 9.9.9.9
+  port: 1
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 24
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 3050
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 25
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 2128
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 26
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 1144
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇯🇵 Japan 27
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 8540
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇳🇱 Netherlands 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 7133
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇷🇺 Russia St. Petersburg
+  server: b1096660ba.0otnwkawo.sbs
+  port: 7836
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇷🇺 Russia Moscow 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 5644
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇩🇪 Germany 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 5257
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇩🇪 Germany 02
+  server: b1096660ba.0otnwkawo.sbs
+  port: 3729
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇩🇪 Germany 03
+  server: b1096660ba.0otnwkawo.sbs
+  port: 5503
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇩🇪 Germany 04
+  server: b1096660ba.0otnwkawo.sbs
+  port: 2863
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇩🇪 Germany 05
+  server: b1096660ba.0otnwkawo.sbs
+  port: 5128
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇨🇭 Switzerland 02
+  server: b1096660ba.0otnwkawo.sbs
+  port: 5101
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇨🇭 Switzerland 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 7682
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇫🇷 France 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 2071
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇬🇧 United Kingdom 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 4836
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇬🇧 United Kingdom 02
+  server: b1096660ba.0otnwkawo.sbs
+  port: 1991
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇬🇧 United Kingdom 03
+  server: b1096660ba.0otnwkawo.sbs
+  port: 5464
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇬🇧 United Kingdom 04
+  server: b1096660ba.0otnwkawo.sbs
+  port: 8042
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇬🇧 United Kingdom 05
+  server: b1096660ba.0otnwkawo.sbs
+  port: 4815
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇬🇧 United Kingdom 06
+  server: b1096660ba.0otnwkawo.sbs
+  port: 2674
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇬🇧 United Kingdom 07
+  server: b1096660ba.0otnwkawo.sbs
+  port: 6642
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇬🇧 United Kingdom 08
+  server: b1096660ba.0otnwkawo.sbs
+  port: 5492
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇸🇪 Sweden 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 7071
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇧🇬 Bulgaria 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 4545
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇦🇹 Austria 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 1395
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇮🇪 Ireland 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 1601
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇮🇪 Ireland 02
+  server: b1096660ba.0otnwkawo.sbs
+  port: 3945
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇹🇷 Turkey 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 2628
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇭🇺 Hungary 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 5985
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇰🇷 Korea 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 8567
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇰🇷 Korea 02
+  server: b1096660ba.0otnwkawo.sbs
+  port: 7934
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇰🇷 Korea 03 [Premium]
+  server: 9.9.9.9
+  port: 1
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇰🇷 Korea 04
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 3087
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇨🇳 Taiwan 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 1906
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇨🇳 Taiwan 02
+  server: b1096660ba.0otnwkawo.sbs
+  port: 4013
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇨🇳 Taiwan 03
+  server: b1096660ba.0otnwkawo.sbs
+  port: 1292
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇨🇳 Taiwan 04
+  server: b1096660ba.0otnwkawo.sbs
+  port: 5800
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇨🇳 Taiwan 05
+  server: b1096660ba.0otnwkawo.sbs
+  port: 3650
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇨🇳 Taiwan 06
+  server: b1096660ba.0otnwkawo.sbs
+  port: 8095
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇨🇳 Taiwan 07
+  server: b1096660ba.0otnwkawo.sbs
+  port: 1051
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇨🇳 Taiwan 08
+  server: b1096660ba.0otnwkawo.sbs
+  port: 3789
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇨🇳 Taiwan 09
+  server: b1096660ba.0otnwkawo.sbs
+  port: 1073
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇨🇳 Taiwan 10
+  server: b1096660ba.0otnwkawo.sbs
+  port: 2276
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇨🇦 Canada 01
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 4053
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇨🇦 Canada 02
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 7539
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇨🇦 Canada 03
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 3015
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇦🇺 Australia Sydney 01 [Premium]
+  server: 9.9.9.9
+  port: 1
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇦🇺 Australia Sydney 02
+  server: b1096660ba.0otnwkawo.sbs
+  port: 4461
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇦🇪 United Arab Emirates 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 5695
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇮🇳 India 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 6597
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇮🇳 India 02
+  server: b1096660ba.0otnwkawo.sbs
+  port: 6458
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇮🇩 Indonesia 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 7415
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇧🇷 Brazil 01
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 7523
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇦🇷 Argentina 01
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 3796
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇨🇱 Chile 01
+  server: 6de4a3b392.g2zqukr6t.sbs
+  port: 4345
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇸🇬 Singapore 01
+  server: b1096660ba.0otnwkawo.sbs
+  port: 1216
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇸🇬 Singapore 02
+  server: b1096660ba.0otnwkawo.sbs
+  port: 3950
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇸🇬 Singapore 03
+  server: b1096660ba.0otnwkawo.sbs
+  port: 1880
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇸🇬 Singapore 04
+  server: b1096660ba.0otnwkawo.sbs
+  port: 5404
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇸🇬 Singapore 05
+  server: b1096660ba.0otnwkawo.sbs
+  port: 4014
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇸🇬 Singapore 06
+  server: b1096660ba.0otnwkawo.sbs
+  port: 1315
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇸🇬 Singapore 07
+  server: b1096660ba.0otnwkawo.sbs
+  port: 2668
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇸🇬 Singapore 08
+  server: b1096660ba.0otnwkawo.sbs
+  port: 6164
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇸🇬 Singapore 09
+  server: b1096660ba.0otnwkawo.sbs
+  port: 2251
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇸🇬 Singapore 10
+  server: b1096660ba.0otnwkawo.sbs
+  port: 5089
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇸🇬 Singapore 11 [Premium]
+  server: 9.9.9.9
+  port: 1
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+- name: 🇸🇬 Singapore 12
+  server: b1096660ba.0otnwkawo.sbs
+  port: 7174
+  type: anytls
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 0
+  alpn:
+  - h2
+  password: 6c9559575ac94372
+  sni: v-delivery.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  tfo: false
+proxy-groups:
+- name: ♻️ 手动切换
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+  - 🇭🇰 Hong Kong 01
+  - 🇭🇰 Hong Kong 02
+  - 🇭🇰 Hong Kong 03
+  - 🇭🇰 Hong Kong 04
+  - 🇭🇰 Hong Kong 05
+  - 🇭🇰 Hong Kong 06
+  - 🇭🇰 Hong Kong 07
+  - 🇭🇰 Hong Kong 08
+  - 🇭🇰 Hong Kong 09
+  - 🇭🇰 Hong Kong 10
+  - 🇭🇰 Hong Kong 11
+  - 🇭🇰 Hong Kong 12
+  - 🇭🇰 Hong Kong 13
+  - 🇭🇰 Hong Kong 14
+  - 🇭🇰 Hong Kong 15
+  - 🇭🇰 Hong Kong 16
+  - 🇭🇰 Hong Kong 17
+  - 🇭🇰 Hong Kong 18
+  - 🇭🇰 Hong Kong 19
+  - 🇭🇰 Hong Kong 23
+  - 🇺🇸 USA Seattle 01
+  - 🇺🇸 USA Seattle 02
+  - 🇺🇸 USA Seattle 03
+  - 🇺🇸 USA Seattle 04
+  - 🇺🇸 USA Seattle 05
+  - 🇺🇸 USA Seattle 06
+  - 🇺🇸 USA Seattle 07
+  - 🇺🇸 USA Seattle 08
+  - 🇺🇸 USA Seattle 09
+  - 🇺🇸 USA San Jose 07
+  - 🇺🇸 USA San Jose 08
+  - 🇺🇸 USA Los Angeles 01
+  - 🇺🇸 USA Los Angeles 02
+  - 🇺🇸 USA Los Angeles 03
+  - 🇺🇸 USA Los Angeles 04
+  - 🇺🇸 USA Los Angeles 05
+  - 🇺🇸 USA Los Angeles 06
+  - 🇺🇸 USA Los Angeles 07
+  - 🇯🇵 Japan 01
+  - 🇯🇵 Japan 02
+  - 🇯🇵 Japan 03
+  - 🇯🇵 Japan 04
+  - 🇯🇵 Japan 05
+  - 🇯🇵 Japan 06
+  - 🇯🇵 Japan 07
+  - 🇯🇵 Japan 08
+  - 🇯🇵 Japan 09
+  - 🇯🇵 Japan 10
+  - 🇯🇵 Japan 11
+  - 🇯🇵 Japan 12
+  - 🇯🇵 Japan 13
+  - 🇯🇵 Japan 14
+  - 🇯🇵 Japan 15
+  - 🇯🇵 Japan 16
+  - 🇯🇵 Japan 17
+  - 🇯🇵 Japan 18
+  - 🇯🇵 Japan 19
+  - 🇯🇵 Japan 20
+  - 🇯🇵 Japan 21
+  - 🇯🇵 Japan 24
+  - 🇯🇵 Japan 25
+  - 🇯🇵 Japan 26
+  - 🇯🇵 Japan 27
+  - 🇳🇱 Netherlands 01
+  - 🇷🇺 Russia St. Petersburg
+  - 🇷🇺 Russia Moscow 01
+  - 🇩🇪 Germany 01
+  - 🇩🇪 Germany 02
+  - 🇩🇪 Germany 03
+  - 🇩🇪 Germany 04
+  - 🇩🇪 Germany 05
+  - 🇨🇭 Switzerland 02
+  - 🇨🇭 Switzerland 01
+  - 🇫🇷 France 01
+  - 🇬🇧 United Kingdom 01
+  - 🇬🇧 United Kingdom 02
+  - 🇬🇧 United Kingdom 03
+  - 🇬🇧 United Kingdom 04
+  - 🇬🇧 United Kingdom 05
+  - 🇬🇧 United Kingdom 06
+  - 🇬🇧 United Kingdom 07
+  - 🇬🇧 United Kingdom 08
+  - 🇸🇪 Sweden 01
+  - 🇧🇬 Bulgaria 01
+  - 🇦🇹 Austria 01
+  - 🇮🇪 Ireland 01
+  - 🇮🇪 Ireland 02
+  - 🇹🇷 Turkey 01
+  - 🇭🇺 Hungary 01
+  - 🇰🇷 Korea 01
+  - 🇰🇷 Korea 02
+  - 🇰🇷 Korea 04
+  - 🇨🇳 Taiwan 01
+  - 🇨🇳 Taiwan 02
+  - 🇨🇳 Taiwan 03
+  - 🇨🇳 Taiwan 04
+  - 🇨🇳 Taiwan 05
+  - 🇨🇳 Taiwan 06
+  - 🇨🇳 Taiwan 07
+  - 🇨🇳 Taiwan 08
+  - 🇨🇳 Taiwan 09
+  - 🇨🇳 Taiwan 10
+  - 🇨🇦 Canada 01
+  - 🇨🇦 Canada 02
+  - 🇨🇦 Canada 03
+  - 🇦🇺 Australia Sydney 02
+  - 🇦🇪 United Arab Emirates 01
+  - 🇮🇳 India 01
+  - 🇮🇳 India 02
+  - 🇮🇩 Indonesia 01
+  - 🇧🇷 Brazil 01
+  - 🇦🇷 Argentina 01
+  - 🇨🇱 Chile 01
+  - 🇸🇬 Singapore 01
+  - 🇸🇬 Singapore 02
+  - 🇸🇬 Singapore 03
+  - 🇸🇬 Singapore 04
+  - 🇸🇬 Singapore 05
+  - 🇸🇬 Singapore 06
+  - 🇸🇬 Singapore 07
+  - 🇸🇬 Singapore 08
+  - 🇸🇬 Singapore 09
+  - 🇸🇬 Singapore 10
+  - 🇸🇬 Singapore 12
+  - DIRECT
+- name: 🔎 Google
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+  - DIRECT
+- name: 🧲 OpenAI
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - 🇺🇸 Clash 纯净IP
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+  - DIRECT
+- name: 🇺🇸 Clash 纯净IP
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - 🇺🇸 Clash-ISP-01
+  - 🇺🇸 Clash-ISP-02
+  - 🇺🇸 Clash-ISP-03
+  - DIRECT
+- name: 🍭 Claude
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - 🇺🇸 Clash 纯净IP
+  - DIRECT
+- name: 📲 聊天软件
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+  - DIRECT
+- name: 🎬 YouTube
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+  - DIRECT
+- name: 🎬 AppleTV+
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+  - DIRECT
+- name: 🎵 Spotify
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+  - DIRECT
+- name: 🎵 AppleMusic
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+  - DIRECT
+- name: 🌏 国外流媒体
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+  - DIRECT
+- name: 🌏 国内流媒体
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - DIRECT
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+- name: 🔖 OneDrive
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+  - DIRECT
+- name: ☁️ iCloud
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+  - DIRECT
+- name: 🧩 微软服务
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+  - DIRECT
+- name: 🍎 苹果服务
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - DIRECT
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+- name: 🎮 游戏平台
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+  - DIRECT
+- name: 🎮 游戏下载
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+  - DIRECT
+- name: 📪 邮件服务
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+  - DIRECT
+- name: 🌏 国外网站
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+  - DIRECT
+- name: 🌏 国内网站
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - DIRECT
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+- name: 🐟 漏网之鱼
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - ♻️ 手动切换
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🇺🇲 美国节点
+  - DIRECT
+- name: 🇭🇰 香港节点
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - 🇭🇰 Hong Kong 01
+  - 🇭🇰 Hong Kong 02
+  - 🇭🇰 Hong Kong 03
+  - 🇭🇰 Hong Kong 04
+  - 🇭🇰 Hong Kong 05
+  - 🇭🇰 Hong Kong 06
+  - 🇭🇰 Hong Kong 07
+  - 🇭🇰 Hong Kong 08
+  - 🇭🇰 Hong Kong 09
+  - 🇭🇰 Hong Kong 10
+  - 🇭🇰 Hong Kong 11
+  - 🇭🇰 Hong Kong 12
+  - 🇭🇰 Hong Kong 13
+  - 🇭🇰 Hong Kong 14
+  - 🇭🇰 Hong Kong 15
+  - 🇭🇰 Hong Kong 16
+  - 🇭🇰 Hong Kong 17
+  - 🇭🇰 Hong Kong 18
+  - 🇭🇰 Hong Kong 19
+  - 🇭🇰 Hong Kong 23
+  - DIRECT
+- name: 🇯🇵 日本节点
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - 🇯🇵 Japan 01
+  - 🇯🇵 Japan 02
+  - 🇯🇵 Japan 03
+  - 🇯🇵 Japan 04
+  - 🇯🇵 Japan 05
+  - 🇯🇵 Japan 06
+  - 🇯🇵 Japan 07
+  - 🇯🇵 Japan 08
+  - 🇯🇵 Japan 09
+  - 🇯🇵 Japan 10
+  - 🇯🇵 Japan 11
+  - 🇯🇵 Japan 12
+  - 🇯🇵 Japan 13
+  - 🇯🇵 Japan 14
+  - 🇯🇵 Japan 15
+  - 🇯🇵 Japan 16
+  - 🇯🇵 Japan 17
+  - 🇯🇵 Japan 18
+  - 🇯🇵 Japan 19
+  - 🇯🇵 Japan 20
+  - 🇯🇵 Japan 21
+  - 🇯🇵 Japan 24
+  - 🇯🇵 Japan 25
+  - 🇯🇵 Japan 26
+  - 🇯🇵 Japan 27
+  - DIRECT
+- name: 🇸🇬 狮城节点
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - 🇸🇬 Singapore 01
+  - 🇸🇬 Singapore 02
+  - 🇸🇬 Singapore 03
+  - 🇸🇬 Singapore 04
+  - 🇸🇬 Singapore 05
+  - 🇸🇬 Singapore 06
+  - 🇸🇬 Singapore 07
+  - 🇸🇬 Singapore 08
+  - 🇸🇬 Singapore 09
+  - 🇸🇬 Singapore 10
+  - 🇸🇬 Singapore 12
+  - DIRECT
+- name: 🇺🇲 美国节点
+  type: select
+  url: http://www.gstatic.com/generate_204
+  proxies:
+  - 🇺🇸 USA Seattle 01
+  - 🇺🇸 USA Seattle 02
+  - 🇺🇸 USA Seattle 03
+  - 🇺🇸 USA Seattle 04
+  - 🇺🇸 USA Seattle 05
+  - 🇺🇸 USA Seattle 06
+  - 🇺🇸 USA Seattle 07
+  - 🇺🇸 USA Seattle 08
+  - 🇺🇸 USA Seattle 09
+  - 🇺🇸 USA San Jose 07
+  - 🇺🇸 USA San Jose 08
+  - 🇺🇸 USA Los Angeles 01
+  - 🇺🇸 USA Los Angeles 02
+  - 🇺🇸 USA Los Angeles 03
+  - 🇺🇸 USA Los Angeles 04
+  - 🇺🇸 USA Los Angeles 05
+  - 🇺🇸 USA Los Angeles 06
+  - 🇺🇸 USA Los Angeles 07
+  - 🇺🇸 Clash-ISP-01
+  - 🇺🇸 Clash-ISP-02
+  - 🇺🇸 Clash-ISP-03
+  - DIRECT
+rule-providers:
+  LAN:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Lan/Lan.list
+    path: ./ruleset/surge-LAN.yaml
+    interval: 86400
+  Claude:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.list
+    path: ./ruleset/surge-Claude.yaml
+    interval: 86400
+  OpenAi:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/xuanranran/Clash/main/Clash/OpenAi.list
+    path: ./ruleset/surge-OpenAi.yaml
+    interval: 86400
+  OneDrive:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OneDrive/OneDrive.list
+    path: ./ruleset/surge-OneDrive.yaml
+    interval: 86400
+  Mail:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Mail/Mail.list
+    path: ./ruleset/surge-Mail.yaml
+    interval: 86400
+  Mailru:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Mailru/Mailru.list
+    path: ./ruleset/surge-Mailru.yaml
+    interval: 86400
+  Protonmail:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Protonmail/Protonmail.list
+    path: ./ruleset/surge-Protonmail.yaml
+    interval: 86400
+  AppleMail:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleMail/AppleMail.list
+    path: ./ruleset/surge-AppleMail.yaml
+    interval: 86400
+  Chat:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/xuanranran/Clash/main/Clash/chat.list
+    path: ./ruleset/surge-Chat.yaml
+    interval: 86400
+  GameDownloadCN:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Game/GameDownloadCN/GameDownloadCN.list
+    path: ./ruleset/surge-GameDownloadCN.yaml
+    interval: 86400
+  GameDownload:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Game/GameDownload/GameDownload.list
+    path: ./ruleset/surge-GameDownload.yaml
+    interval: 86400
+  Classic:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Classic/Classic.list
+    path: ./ruleset/surge-Classic.yaml
+    interval: 86400
+  Nvidia:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Nvidia/Nvidia.list
+    path: ./ruleset/surge-Nvidia.yaml
+    interval: 86400
+  Game:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Game/Game.list
+    path: ./ruleset/surge-Game.yaml
+    interval: 86400
+  GameRule:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/xuanranran/Clash/main/Clash/GameRule.list
+    path: ./ruleset/surge-GameRule.yaml
+    interval: 86400
+  YouTube:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.list
+    path: ./ruleset/surge-YouTube.yaml
+    interval: 86400
+  AppleTV:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleTV/AppleTV.list
+    path: ./ruleset/surge-AppleTV.yaml
+    interval: 86400
+  Spotify:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Spotify/Spotify.list
+    path: ./ruleset/surge-Spotify.yaml
+    interval: 86400
+  AppleMusic:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleMusic/AppleMusic.list
+    path: ./ruleset/surge-AppleMusic.yaml
+    interval: 86400
+  iCloud:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/iCloud/iCloud.list
+    path: ./ruleset/surge-iCloud.yaml
+    interval: 86400
+  Microsoft:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Microsoft/Microsoft.list
+    path: ./ruleset/surge-Microsoft.yaml
+    interval: 86400
+  Apple:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple.list
+    path: ./ruleset/surge-Apple.yaml
+    interval: 86400
+  GlobalMedia:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GlobalMedia/GlobalMedia.list
+    path: ./ruleset/surge-GlobalMedia.yaml
+    interval: 86400
+  Google:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google.list
+    path: ./ruleset/surge-Google.yaml
+    interval: 86400
+  ProxyGFWlist:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list
+    path: ./ruleset/surge-ProxyGFWlist.yaml
+    interval: 86400
+  ChinaMedia:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaMedia/ChinaMedia.list
+    path: ./ruleset/surge-ChinaMedia.yaml
+    interval: 86400
+  GoogleCN:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/GoogleCN.list
+    path: ./ruleset/surge-GoogleCN.yaml
+    interval: 86400
+  ChinaIPsTest:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaIPs/ChinaIPsTest/ChinaIPsTest.list
+    path: ./ruleset/surge-ChinaIPsTest.yaml
+    interval: 86400
+  LanCN:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Lan/Lan.list
+    path: ./ruleset/surge-LanCN.yaml
+    interval: 86400
+  Download:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://ghfast.top/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Download.list
+    path: ./ruleset/surge-Download.yaml
+    interval: 86400
+rules:
+- DOMAIN-SUFFIX,claude.ai,🍭 Claude
+- DOMAIN-SUFFIX,toolhunt.app,♻️ 手动切换
+- DOMAIN-SUFFIX,pooler.supabase.com,DIRECT
+- DOMAIN-SUFFIX,supabase.com,DIRECT
+- DOMAIN-SUFFIX,supabase.com,DIRECT
+- DOMAIN-SUFFIX,dataforseo.com,🇺🇸 USA Seattle 01
+- DOMAIN,emby666.alien666.de5.net,🇭🇰 Hong Kong 01
+- DOMAIN-SUFFIX,heisi.org,🇭🇰 Hong Kong 01
+- DOMAIN,emby.heisi.org,🇯🇵 日本节点
+- DOMAIN-SUFFIX,speedtest.net,DIRECT
+- DOMAIN,ppa.coouu.cn,DIRECT
+- DOMAIN-SUFFIX,apipass.dev,🇺🇲 美国节点
+- DOMAIN-SUFFIX,localsend.org,DIRECT
+- DOMAIN-SUFFIX,bright.cn,DIRECT
+- DOMAIN,aws-0-us-west-2.pooler.supabase.com,DIRECT
+- DOMAIN-SUFFIX,reloyalty.vip,🇭🇰 香港节点
+- DOMAIN,bedrock-runtime.us-east-1.amazonaws.com,🇸🇬 狮城节点
+- DOMAIN-SUFFIX,tagss11.pro,DIRECT
+- IP-CIDR,43.135.145.7/32,DIRECT,no-resolve
+- PROCESS-NAME,Antigravity,🇸🇬 狮城节点
+- DOMAIN-SUFFIX,packyme.com,♻️ 手动切换
+- DOMAIN-SUFFIX,similarweb.com,🇸🇬 狮城节点
+- PROCESS-NAME,Cursor,🇸🇬 狮城节点
+- DOMAIN-SUFFIX,crisp.chat,DIRECT
+- DOMAIN-SUFFIX,openrouter.ai,🇸🇬 狮城节点
+- DOMAIN-SUFFIX,userapi.com,DIRECT
+- PROCESS-NAME,Claude,🍭 Claude
+- DOMAIN-SUFFIX,anthropic.com,🍭 Claude
+- PROCESS-NAME,Claude Helper,🍭 Claude
+- DOMAIN-SUFFIX,arc.net,🇸🇬 狮城节点
+- DOMAIN-SUFFIX,segment.io,🇸🇬 狮城节点
+- DOMAIN-SUFFIX,browser-intake-datadoghq.com,🇸🇬 狮城节点
+- DOMAIN-SUFFIX,ntp.org,🇸🇬 狮城节点
+- DOMAIN-SUFFIX,launchdarkly.com,🇸🇬 狮城节点
+- DOMAIN-SUFFIX,diabrowser.engineering,🇸🇬 狮城节点
+- DOMAIN-SUFFIX,diabrowser.com,🇸🇬 狮城节点
+- DOMAIN-SUFFIX,shopify.com,♻️ 手动切换
+- DOMAIN-SUFFIX,zox.show,🇸🇬 狮城节点
+- DOMAIN,starharn-cf.nebula-media.org,🇸🇬 狮城节点
+- DOMAIN,starharn.nebula-media.org,🇸🇬 狮城节点
+- DOMAIN,starharn-global.nebula-media.org,DIRECT
+- DOMAIN,starharn-direct.nebula-media.org,DIRECT
+- PROCESS-NAME,Cursor Helper,🇸🇬 狮城节点
+- PROCESS-NAME,Cursor Helper (Plugin),🇸🇬 狮城节点
+- DOMAIN-SUFFIX,vercel.app,🇸🇬 狮城节点
+- DOMAIN-SUFFIX,hxd.as174.de,♻️ 手动切换
+- DOMAIN-SUFFIX,perplexity.ai,🇸🇬 狮城节点
+- DOMAIN-SUFFIX,kaidicloud.com,DIRECT
+- DOMAIN-SUFFIX,googleapis.com,♻️ 手动切换
+- DOMAIN-SUFFIX,aizex.me,DIRECT
+- DOMAIN-SUFFIX,aigcbest.top,♻️ 手动切换
+- DOMAIN-SUFFIX,codeium.com,♻️ 手动切换
+- DOMAIN-SUFFIX,9kd.com,DIRECT
+- DOMAIN-SUFFIX,yrai.cc,DIRECT
+- DOMAIN-SUFFIX,baohuaok.com,DIRECT
+- DOMAIN-SUFFIX,9kd.com,DIRECT
+- DOMAIN-SUFFIX,kaidicloud.com,DIRECT
+- DOMAIN-SUFFIX,kaidicloud.com,DIRECT
+- DOMAIN-SUFFIX,xbox.com,DIRECT
+- DOMAIN-SUFFIX,kaidicloud.com,DIRECT
+- DOMAIN,deepseek.ddlink.asia,DIRECT
+- DOMAIN,kabobs.top,DIRECT
+- DOMAIN-SUFFIX,sentry.io,DIRECT
+- IP-CIDR,0.0.0.0/32,REJECT,no-resolve
+- DOMAIN,rama991.siamparagon.org,DIRECT
+- RULE-SET,LAN,DIRECT
+- RULE-SET,Claude,🍭 Claude
+- RULE-SET,OpenAi,🧲 OpenAI
+- RULE-SET,OneDrive,🔖 OneDrive
+- RULE-SET,Mail,📪 邮件服务
+- RULE-SET,Mailru,📪 邮件服务
+- RULE-SET,Protonmail,📪 邮件服务
+- RULE-SET,AppleMail,📪 邮件服务
+- RULE-SET,Chat,📲 聊天软件
+- RULE-SET,GameDownloadCN,🎮 游戏平台
+- RULE-SET,GameDownload,🎮 游戏平台
+- RULE-SET,Classic,🎮 游戏平台
+- RULE-SET,Nvidia,🎮 游戏平台
+- RULE-SET,Game,🎮 游戏平台
+- RULE-SET,GameRule,🎮 游戏平台
+- RULE-SET,YouTube,🎬 YouTube
+- RULE-SET,AppleTV,🎬 AppleTV+
+- RULE-SET,Spotify,🎵 Spotify
+- RULE-SET,AppleMusic,🎵 AppleMusic
+- RULE-SET,iCloud,☁️ iCloud
+- RULE-SET,Microsoft,🧩 微软服务
+- RULE-SET,Apple,🍎 苹果服务
+- RULE-SET,GlobalMedia,🌏 国外流媒体
+- RULE-SET,Google,🔎 Google
+- RULE-SET,ProxyGFWlist,🌏 国外网站
+- RULE-SET,ChinaMedia,🌏 国内流媒体
+- RULE-SET,GoogleCN,🌏 国内网站
+- RULE-SET,ChinaIPsTest,🌏 国内网站
+- RULE-SET,LanCN,🌏 国内网站
+- RULE-SET,Download,🌏 国内网站
+- GEOIP,CN,🌏 国内网站
+- MATCH,🐟 漏网之鱼
